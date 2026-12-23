@@ -1,0 +1,11 @@
+file_format: "1"
+id: Cygnus_X
+name: Cygnus-X
+type: shield
+requires: [seeeduino_xiao_ble]
+features:
+  - keys
+  - encoder
+siblings:
+  - Cygnus_X_L
+  - Cygnus_X_R

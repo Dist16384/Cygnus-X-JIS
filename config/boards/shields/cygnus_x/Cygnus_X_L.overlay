@@ -1,0 +1,36 @@
+#include "Cygnus_X.dtsi"
+
+/*
+ * 左手 (エンコーダ側)
+ * ---------------------------------------------------------------
+ * 基板上でマイコンにつながっていないネット(AUX パッドから手配線):
+ *   AUX1 = Row0(最上段)   AUX2 = Col7(最外列)
+ * 配線(部品面から見て AUX パッドの左から): Col7=P1.00, Row0=P1.10
+ * ---------------------------------------------------------------
+ */
+#define AUX1_ROW0  &gpio1 10   // P1.10
+#define AUX2_COL7  &gpio1 0    // P1.00
+
+&kscan0 {
+    row-gpios
+        = <AUX1_ROW0   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // Row0 (AUX1)
+        , <&xiao_d 1   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // Row1
+        , <&xiao_d 2   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // Row2
+        , <&xiao_d 3   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // Row3
+        , <&xiao_d 6   (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  // Row4
+        ;
+    col-gpios
+        = <&xiao_d 10  GPIO_ACTIVE_HIGH>   // Col0
+        , <&xiao_d 9   GPIO_ACTIVE_HIGH>   // Col1
+        , <&xiao_d 8   GPIO_ACTIVE_HIGH>   // Col2
+        , <&xiao_d 7   GPIO_ACTIVE_HIGH>   // Col3
+        , <&gpio0 10   GPIO_ACTIVE_HIGH>   // Col4 (NFC2 / P0.10)
+        , <&gpio0 9    GPIO_ACTIVE_HIGH>   // Col5 (NFC1 / P0.09) - エンコーダ押下もここ
+        , <&xiao_d 4   GPIO_ACTIVE_HIGH>   // Col6
+        , <AUX2_COL7   GPIO_ACTIVE_HIGH>   // Col7 (AUX2)
+        ;
+};
+
+&left_encoder {
+    status = "okay";
+};

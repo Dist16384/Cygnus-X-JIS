@@ -1,0 +1,36 @@
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+
+  # main のビルドでできたファームウェア(UF2)を firmware ブランチにも保存する
+  save-firmware:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: ${{ runner.temp }}/firmware
+      - name: Save to firmware branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin firmware:refs/remotes/origin/firmware 2>/dev/null; then
+            git worktree add -B firmware "$RUNNER_TEMP/fw" origin/firmware
+          else
+            git worktree add --detach "$RUNNER_TEMP/fw"
+            git -C "$RUNNER_TEMP/fw" checkout --orphan firmware
+            git -C "$RUNNER_TEMP/fw" rm -rf -q .
+          fi
+          find "$RUNNER_TEMP/fw" -maxdepth 1 -name '*.uf2' -delete
+          cp "$RUNNER_TEMP"/firmware/*.uf2 "$RUNNER_TEMP/fw/"
+          echo "${GITHUB_SHA}" > "$RUNNER_TEMP/fw/BUILD_COMMIT.txt"
+          git -C "$RUNNER_TEMP/fw" add -A
+          git -C "$RUNNER_TEMP/fw" commit -m "firmware: ${GITHUB_SHA}"
+          git -C "$RUNNER_TEMP/fw" push origin firmware

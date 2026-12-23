@@ -1,0 +1,4 @@
+name: Cygnus-X
+build:
+  settings:
+    board_root: config

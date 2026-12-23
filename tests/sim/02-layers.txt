@@ -1,0 +1,51 @@
+# 押している間だけ切り替わるレイヤー(&mo)と、長押しで修飾キーになるキー(&mt)
+
+## L2 を押したまま w で「-」、e でテンキー7、y で「+」(JIS)
+press L2
+tap w
+tap e
+tap #20
+release L2
+expect MINUS KP_N7 LS(SEMI)
+
+## L2 で記号: u→^  i→&  p→(  @→)  k→@  右の n→[(JIS)
+press L2
+tap u
+tap i
+tap p
+tap @
+tap k
+tap #55
+release L2
+expect EQUAL LS(N6) LS(N8) LS(N9) LBKT RBKT
+
+## L2 で x を軽く押すとテンキー0、長押ししながら c を押すと Shift+テンキー1
+press L2
+tap x
+press x
+wait 300
+tap c
+release x
+release L2
+expect KP_N0 +LSHFT KP_N1 -LSHFT
+
+## L3 を押したまま r で ↑、d で ←、e で Ctrl+Shift+Tab
+press L3
+tap r
+tap d
+tap e
+release L3
+expect UP LEFT LC(LS(TAB))
+
+## L2 を離したあとは元の文字に戻る
+press L2
+tap w
+release L2
+tap w
+expect MINUS W
+
+## マウスボタン(左・右・中)
+tap #67
+tap #68
+tap #37
+expect MB1 MB2 MB3

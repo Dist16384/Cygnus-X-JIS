@@ -1,0 +1,140 @@
+/*
+ * Cygnus-X (17mm pitch, Choc) - 共通定義
+ * キー座標・マトリクスは発注済みガーバー(2026-12-06, 17l_left / 17r_right)のネット情報から作成。
+ *
+ * マトリクス: 6行 x 14列 (col2row)
+ *   列 0-7  : 左手 Col0..Col7
+ *   列 8-13 : 右手 Col0,Col1,Col2,Col3,Col5,Col6 (右基板に Col4 はない)
+ */
+#include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
+
+/ {
+    chosen {
+        zmk,physical-layout = &cygnus_x_physical_layout;
+    };
+
+    cygnus_x_physical_layout: cygnus_x_physical_layout {
+        compatible = "zmk,physical-layout";
+        display-name = "Cygnus-X";
+        transform = <&default_transform>;
+        kscan = <&kscan0>;
+
+        keys  //                     w   h     x    y     rot    rx   ry
+            = 
+              <&key_physical_attrs 100 100     0   71       0     0    0>  /*  0 L SW35 */
+            , <&key_physical_attrs 100 100   100   71       0     0    0>  /*  1 L SW30 */
+            , <&key_physical_attrs 100 100   200   71       0     0    0>  /*  2 L SW1 */
+            , <&key_physical_attrs 100 100   300   28       0     0    0>  /*  3 L SW6 */
+            , <&key_physical_attrs 100 100   400    0       0     0    0>  /*  4 L SW11 */
+            , <&key_physical_attrs 100 100   500   14       0     0    0>  /*  5 L SW16 */
+            , <&key_physical_attrs 100 100   600   29       0     0    0>  /*  6 L SW21 */
+            , <&key_physical_attrs 100 100  1238   29       0     0    0>  /*  7 R SW1 */
+            , <&key_physical_attrs 100 100  1338   14       0     0    0>  /*  8 R SW7 */
+            , <&key_physical_attrs 100 100  1438    0       0     0    0>  /*  9 R SW13 */
+            , <&key_physical_attrs 100 100  1539   28       0     0    0>  /* 10 R SW19 */
+            , <&key_physical_attrs 100 100  1639   71       0     0    0>  /* 11 R SW12 */
+            , <&key_physical_attrs 100 100  1739   71       0     0    0>  /* 12 R SW25 */
+            , <&key_physical_attrs 100 100  1839   71       0     0    0>  /* 13 R SW31 */
+            , <&key_physical_attrs 100 100     0  171       0     0    0>  /* 14 L SW36 */
+            , <&key_physical_attrs 100 100   100  171       0     0    0>  /* 15 L SW31 */
+            , <&key_physical_attrs 100 100   200  171       0     0    0>  /* 16 L SW2 */
+            , <&key_physical_attrs 100 100   300  128       0     0    0>  /* 17 L SW7 */
+            , <&key_physical_attrs 100 100   400  100       0     0    0>  /* 18 L SW12 */
+            , <&key_physical_attrs 100 100   500  114       0     0    0>  /* 19 L SW17 */
+            , <&key_physical_attrs 100 100   600  129       0     0    0>  /* 20 L SW22 */
+            , <&key_physical_attrs 100 100   699  147       0     0    0>  /* 21 L RE1 */
+            , <&key_physical_attrs 100 100  1138  154       0     0    0>  /* 22 R SW5 */
+            , <&key_physical_attrs 100 100  1238  129       0     0    0>  /* 23 R SW2 */
+            , <&key_physical_attrs 100 100  1338  115       0     0    0>  /* 24 R SW8 */
+            , <&key_physical_attrs 100 100  1438  100       0     0    0>  /* 25 R SW14 */
+            , <&key_physical_attrs 100 100  1539  128       0     0    0>  /* 26 R SW20 */
+            , <&key_physical_attrs 100 100  1639  171       0     0    0>  /* 27 R SW18 */
+            , <&key_physical_attrs 100 100  1739  171       0     0    0>  /* 28 R SW26 */
+            , <&key_physical_attrs 100 100  1839  171       0     0    0>  /* 29 R SW32 */
+            , <&key_physical_attrs 100 100     0  271       0     0    0>  /* 30 L SW37 */
+            , <&key_physical_attrs 100 100   100  271       0     0    0>  /* 31 L SW32 */
+            , <&key_physical_attrs 100 100   200  271       0     0    0>  /* 32 L SW3 */
+            , <&key_physical_attrs 100 100   300  228       0     0    0>  /* 33 L SW8 */
+            , <&key_physical_attrs 100 100   400  200       0     0    0>  /* 34 L SW13 */
+            , <&key_physical_attrs 100 100   500  214       0     0    0>  /* 35 L SW18 */
+            , <&key_physical_attrs 100 100   600  229       0     0    0>  /* 36 L SW23 */
+            , <&key_physical_attrs 100 100   700  254       0     0    0>  /* 37 L SW27 */
+            , <&key_physical_attrs 100 100  1138  254       0     0    0>  /* 38 R SW6 */
+            , <&key_physical_attrs 100 100  1238  229       0     0    0>  /* 39 R SW3 */
+            , <&key_physical_attrs 100 100  1338  214       0     0    0>  /* 40 R SW9 */
+            , <&key_physical_attrs 100 100  1439  200       0     0    0>  /* 41 R SW15 */
+            , <&key_physical_attrs 100 100  1539  228       0     0    0>  /* 42 R SW21 */
+            , <&key_physical_attrs 100 100  1639  271       0     0    0>  /* 43 R SW24 */
+            , <&key_physical_attrs 100 100  1739  271       0     0    0>  /* 44 R SW27 */
+            , <&key_physical_attrs 100 100  1839  271       0     0    0>  /* 45 R SW33 */
+            , <&key_physical_attrs 100 100     0  371       0     0    0>  /* 46 L SW38 */
+            , <&key_physical_attrs 100 100   100  371       0     0    0>  /* 47 L SW33 */
+            , <&key_physical_attrs 100 100   200  371       0     0    0>  /* 48 L SW4 */
+            , <&key_physical_attrs 100 100   300  328       0     0    0>  /* 49 L SW9 */
+            , <&key_physical_attrs 100 100   400  300       0     0    0>  /* 50 L SW14 */
+            , <&key_physical_attrs 100 100   500  314       0     0    0>  /* 51 L SW19 */
+            , <&key_physical_attrs 100 100   600  329       0     0    0>  /* 52 L SW24 */
+            , <&key_physical_attrs 100 100   700  354       0     0    0>  /* 53 L SW28 */
+            , <&key_physical_attrs 100 100  1138  355       0     0    0>  /* 54 R SW11 */
+            , <&key_physical_attrs 100 100  1238  329       0     0    0>  /* 55 R SW4 */
+            , <&key_physical_attrs 100 100  1338  314       0     0    0>  /* 56 R SW10 */
+            , <&key_physical_attrs 100 100  1439  300       0     0    0>  /* 57 R SW16 */
+            , <&key_physical_attrs 100 100  1539  328       0     0    0>  /* 58 R SW22 */
+            , <&key_physical_attrs 100 100  1639  371       0     0    0>  /* 59 R SW30 */
+            , <&key_physical_attrs 100 100  1739  371       0     0    0>  /* 60 R SW28 */
+            , <&key_physical_attrs 100 100  1839  371       0     0    0>  /* 61 R SW34 */
+            , <&key_physical_attrs 100 100     0  471       0     0    0>  /* 62 L SW39 */
+            , <&key_physical_attrs 100 100   100  471       0     0    0>  /* 63 L SW34 */
+            , <&key_physical_attrs 100 100   200  471       0     0    0>  /* 64 L SW5 */
+            , <&key_physical_attrs 100 100   300  428       0     0    0>  /* 65 L SW10 */
+            , <&key_physical_attrs 100 100   400  400       0     0    0>  /* 66 L SW15 */
+            , <&key_physical_attrs 100 100   516  454       0     0    0>  /* 67 L SW20 */
+            , <&key_physical_attrs 100 100   629  464    1000   679  514>  /* 68 L SW25 */
+            , <&key_physical_attrs 100 100   738  493    2000   788  543>  /* 69 L SW29 */
+            , <&key_physical_attrs 100 100  1100  493 (-2000)  1150  543>  /* 70 R SW17 */
+            , <&key_physical_attrs 100 100  1209  464 (-1000)  1259  514>  /* 71 R SW23 */
+            , <&key_physical_attrs 100 100  1639  471       0     0    0>  /* 72 R SW36 */
+            , <&key_physical_attrs 100 100  1739  471       0     0    0>  /* 73 R SW29 */
+            , <&key_physical_attrs 100 100  1839  471       0     0    0>  /* 74 R SW35 */
+            ;
+    };
+
+    default_transform: keymap_transform_0 {
+        compatible = "zmk,matrix-transform";
+        columns = <14>;
+        rows = <6>;
+        map = <
+            RC(0,7)  RC(0,6)  RC(0,0)  RC(0,1)  RC(0,2)  RC(0,3)  RC(0,4)     RC(0,8)  RC(0,9)  RC(0,10) RC(0,11) RC(5,9)  RC(0,12) RC(0,13)
+            RC(1,7)  RC(1,6)  RC(1,0)  RC(1,1)  RC(1,2)  RC(1,3)  RC(1,4)  RC(1,5)     RC(4,8)  RC(1,8)  RC(1,9)  RC(1,10) RC(1,11) RC(5,10) RC(1,12) RC(1,13)
+            RC(2,7)  RC(2,6)  RC(2,0)  RC(2,1)  RC(2,2)  RC(2,3)  RC(2,4)  RC(2,5)     RC(5,8)  RC(2,8)  RC(2,9)  RC(2,10) RC(2,11) RC(5,11) RC(2,12) RC(2,13)
+            RC(3,7)  RC(3,6)  RC(3,0)  RC(3,1)  RC(3,2)  RC(3,3)  RC(3,4)  RC(3,5)     RC(4,9)  RC(3,8)  RC(3,9)  RC(3,10) RC(3,11) RC(5,12) RC(3,12) RC(3,13)
+            RC(4,7)  RC(4,6)  RC(4,0)  RC(4,1)  RC(4,2)  RC(4,3)  RC(4,4)  RC(4,5)     RC(4,10) RC(4,11) RC(5,13) RC(4,12) RC(4,13)
+        >;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+        // row-gpios / col-gpios は左右の .overlay で指定
+    };
+
+    left_encoder: encoder_left {
+        compatible = "alps,ec11";
+        a-gpios = <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;   // RE_A1 (RE1-C)
+        b-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;   // RE_B  (RE1-A)
+        steps = <48>;
+        status = "disabled";
+    };
+
+    right_encoder: encoder_right {
+        status = "disabled";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&left_encoder &right_encoder>;
+        triggers-per-rotation = <24>;
+    };
+};

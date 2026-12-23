@@ -1,0 +1,38 @@
+# キーマップの自動チェック(ファームウェアのビルドとは別に動く)
+#  1. 静的検査: キー数のずれ・存在しないレイヤー・長押しキーの重なりなどを探し、
+#     JIS 配列で出る文字の表(tests/keymap_jis.txt)と比べる
+#  2. シミュレーション: ZMK をパソコン上の仮想ボードで動かし、押したキーで何が出るかを確かめる
+# 詳しくは tests/README.md
+name: Keymap tests
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  keymap-tests:
+    runs-on: ubuntu-latest
+    container:
+      image: docker.io/zmkfirmware/zmk-build-arm:3.5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache west modules
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: |
+            modules/
+            tools/
+            zephyr/
+            zmk/
+          key: keymap-tests-${{ runner.os }}-${{ hashFiles('config/west.yml') }}
+          restore-keys: keymap-tests-${{ runner.os }}-
+      - name: Prepare ZMK (west)
+        run: |
+          git config --global --add safe.directory '*'
+          [ -d .west ] || west init -l config
+          west update --fetch-opt=--filter=tree:0
+          west zephyr-export
+      - name: 静的検査と文字表
+        run: python3 tests/check_keymap.py
+      - name: シミュレーション
+        if: success() || failure()
+        run: python3 tests/run_sim.py

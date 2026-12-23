@@ -1,0 +1,75 @@
+# 長押しでレイヤーが変わるキー(&lt)の動き。長押しの判定は 200ms
+
+## Space を軽く押すとスペース
+tap SPACE
+expect SPACE
+
+## Space を押したまま w で F1、離せば元に戻る
+press SPACE
+wait 300
+tap w
+release SPACE
+tap w
+expect F1 W
+
+## Space と w を素早く続けて打っても(Space を先に離す)、F1 にならずスペースと w が出る
+# パソコンには「Space押す・w押す・Space離す・w離す」の順で届く(打った順の「 w」になる)
+press SPACE
+wait 20
+press w
+wait 20
+release SPACE
+release w
+expect +SPACE +W -SPACE -W
+
+## Esc を軽く押すと Esc
+tap ESC
+expect ESCAPE
+
+## Esc を押したまま c・v・b で 1・2・3
+press ESC
+wait 300
+tap c
+tap v
+tap #51
+release ESC
+expect N1 N2 N3
+
+## ; と : を軽く押すと、今までどおりの文字
+tap SEMI
+tap SQT
+expect SEMI SQT
+
+## ; を押したまま j・k・l・m・, で中クリック・左クリック・右クリック・戻る・進む、離せば j に戻る
+press SEMI
+wait 300
+tap j
+tap k
+tap l
+tap m
+tap #57
+release SEMI
+tap j
+expect MB3 MB1 MB2 MB4 MB5 J
+
+## : を長押ししている間は文字が出ない(スクロールのレイヤーに入るだけ)
+press SQT
+wait 300
+release SQT
+tap j
+expect J
+
+## ; と j、: と k を素早く続けて打っても、レイヤーに入らず文字が出る
+press SEMI
+wait 20
+press j
+wait 20
+release SEMI
+release j
+press SQT
+wait 20
+press k
+wait 20
+release SQT
+release k
+expect +SEMI +J -SEMI -J +SQT +K -SQT -K
